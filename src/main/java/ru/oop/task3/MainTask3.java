@@ -1,5 +1,7 @@
 package ru.oop.task3;
 
+import java.util.List;
+
 /**
  * <b>Задача 3:</b><br>
  * То же самое, что и задача 2, но добраться нужно с пересадками<br>
@@ -18,12 +20,22 @@ package ru.oop.task3;
  * @since 21.10.2020
  */
 public class MainTask3 {
-
     /**
      * Переехать из текущего места в заданную точку
      * на любом транспорте
      * @see Person
      * @see Position
+     *
+     * @param transportList Список транспорта
+     * @param destination Конечная точка
+     * @param person человек
      */
-    // TODO реализовать метод moveTo(...)
+    public void moveTo(List<Transport> transportList, Position destination, Person person) {
+        for (Transport transport : transportList) {
+            person.walk(transport.getPosition());
+            transport.rideTo(destination);
+        }
+        person.walk(destination);
+        assert person.getPosition() == destination;
+    }
 }
