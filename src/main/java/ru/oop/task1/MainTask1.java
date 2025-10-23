@@ -21,8 +21,8 @@ public class MainTask1 {
      * Переехать из текущего места в заданную точку
      */
     public void moveTo(Person person, Position destination) {
-        Car car = new Car();
-        car.rideTo(person, destination);
+        Car car = new Car(person);
+        car.rideTo(destination);
         person.walk(destination);
         assert person.getPosition() == destination;
     }

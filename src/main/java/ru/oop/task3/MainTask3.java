@@ -30,7 +30,7 @@ public class MainTask3 {
      * @param destination Конечная точка
      * @param person человек
      */
-    public void moveTo(List<Transport> transportList, Position destination, Person person) {
+    public void moveTo(Person person, Position destination, List<Transport> transportList) {
         for (Transport transport : transportList) {
             person.walk(transport.getPosition());
             transport.rideTo(destination);
