@@ -22,12 +22,20 @@ package ru.oop.task2;
  * @since 21.10.2020
  */
 public class MainTask2 {
-
     /**
      * Переехать из текущего места в заданную точку
      * на любом транспорте
      * @see Person
      * @see Position
+     *
+     * @param person Человек
+     * @param destination Конечная точка
+     * @param transportImpl Реализация транспорта
      */
-    // TODO реализовать метод moveTo(...)
+    public void moveTo(Person person, Position destination, Transport transportImpl) {
+        person.walk(transportImpl.getPosition());
+        transportImpl.rideTo(destination);
+        person.walk(destination);
+        assert person.getPosition() == destination;
+    }
 }
